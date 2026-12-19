@@ -8,9 +8,13 @@
 <script>
 // iPadOS Safari reports itself as a Mac; only the touch screen gives it away.
 var ua = navigator.userAgent;
-if (/android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=com.hemant.myfeed");
-else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace("https://apps.apple.com/app/id6841572621");
+location.replace(
+  /android/i.test(ua) ? "https://play.google.com/store/apps/details?id=com.hemant.myfeed" :
+  /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "https://apps.apple.com/app/id6841572621" :
+  "../about/#download"
+);
 </script>
+<noscript><meta http-equiv="refresh" content="0; url=../about/#download"></noscript>
 <meta name="theme-color" content="#f4efe6">
 <link rel="canonical" href="https://hemant3370.github.io/news/download/">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/simply-syndicated-favicon-32.png">
@@ -20,7 +24,7 @@ else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTo
 <main class="wrap policy" id="main">
 <p class="eyebrow">Simply Syndicated</p>
 <h1>Download</h1>
-<p>Choose your store.</p>
+<p>Taking you to the right store. If nothing happens, choose one:</p>
 <p><a href="https://apps.apple.com/app/id6841572621">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.hemant.myfeed">Google Play</a></p>
 </main>
 </body>
