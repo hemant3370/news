@@ -6,7 +6,8 @@ let current = home, sections = {}, all = [], visible = [], limit = 15
 let saved = []
 try {
   saved = JSON.parse(localStorage.getItem('saved') || '[]').filter(a =>
-    a.url.startsWith('https://www.bbc.co.uk/') || a.url.startsWith('https://www.bbc.com/'))
+    ['www.bbc.co.uk','www.bbc.com','xkcd.com','www.smbc-comics.com','www.buttersafe.com']
+      .some(host => a.url.startsWith('https://'+host+'/')))
   document.body.classList.toggle('night', localStorage.getItem('night') === 'true')
 } catch {}
 const escapeHTML = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -28,7 +29,7 @@ function bookmark(article) {
 function photo(a, large) {
   if (!a.image) return ''
   const url = a.image.replace('/standard/240/', large?'/standard/1024/':'/standard/480/')
-  return `<img alt="" loading="${large?'eager':'lazy'}" src="${escapeHTML(url)}" data-original="${escapeHTML(a.image)}">`
+  return `<img class="${a.section==='Comics'?'strip':''}" alt="${a.section==='Comics'?escapeHTML(a.title):''}" loading="${large?'eager':'lazy'}" src="${escapeHTML(url)}" data-original="${escapeHTML(a.image)}">`
 }
 document.addEventListener('error', e => {
   const img = e.target
@@ -47,6 +48,19 @@ function card(a, type='') {
     ${brief?'':`<small>${escapeHTML(a.source)} &nbsp; · &nbsp; ${age(a.date)}</small>`}
   </article>`
 }
+let series = 'All'
+function comicPage() {
+  const names = [...new Set(sections.Comics.map(a=>a.source))]
+  if (series !== 'All') visible = visible.filter(a=>a.source===series)
+  return `<div class="comics"><h1>The Funny Pages</h1>
+    <div class="series">${['All',...names].map(name=>`<button aria-pressed="${series===name}">${escapeHTML(name)}</button>`).join('')}</div>
+    ${visible.map((a,i)=>`<article data-id="${i}">
+      <div class="meta">${escapeHTML(a.source)} · ${day(a.date)} ${bookmark(a)}</div>
+      <h2><a target="_blank" rel="noopener noreferrer" href="${escapeHTML(a.url)}">${escapeHTML(a.title)} ↗</a></h2>
+      ${photo(a,false)}
+      ${a.summary?'<p>'+escapeHTML(a.summary)+'</p>':''}
+    </article>`).join('')}</div>`
+}
 function render() {
   const searching = current === 'Search'
   $('#find').hidden = !searching
@@ -55,11 +69,15 @@ function render() {
   const query = $('input').value.trim().toLowerCase()
   visible = searching ? all.filter(a => [a.title,a.summary,a.section,a.source].join(' ').toLowerCase().includes(query))
     : current === 'Saved' ? saved : sections[current] || []
+  if (current==='Comics' && visible.length) {
+    main.innerHTML = comicPage()
+    return
+  }
   let html = ''
   let rest = visible
   if (sections[current] && visible.length >= 8) {
     const [lead,second,third] = visible
-    const latest = (current===home ? all : visible).filter(a => ![lead,second,third].some(b=>b.url===a.url))
+    const latest = (current===home ? all.filter(a=>a.section!=='Comics') : visible).filter(a => ![lead,second,third].some(b=>b.url===a.url))
       .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,5)
     rest = visible.slice(3).filter(a=>!latest.some(b=>a.url===b.url))
     visible = [...new Set([...visible,...latest])]
@@ -74,6 +92,8 @@ function render() {
   main.innerHTML = html || (current==='Saved' ? '<h1>No saved stories yet</h1>Select the bookmark on a story to keep it in this browser.' : '<h1>No stories found</h1>Try another search.')
 }
 function select(section) {
+  if (section==='Comics' || location.hash==='#comics')
+    history.replaceState(null,'',section==='Comics'?'#comics':location.pathname)
   current = section
   limit = 15
   $('input').value = ''
@@ -92,6 +112,7 @@ function openStory(a) {
 document.addEventListener('click', e => {
   const button = e.target.closest('button')
   if (!button) return
+  if (button.closest('.series')) { series=button.textContent; render(); return }
   if (button.closest('nav')) select(button.textContent)
   if (button.id==='more') { limit+=15; render() }
   const article = button.closest('article')
@@ -139,7 +160,9 @@ async function load() {
     all = [...unique.values()]
     $('#updated').textContent = 'Updated '+age(edition.updated)
     $('nav').innerHTML = Object.keys(sections).map(name=>`<button>${name}</button>`).join('')
+    if (location.hash==='#comics' && sections.Comics) current='Comics'
     render()
+    if (current==='Comics') $('nav').scrollLeft = $('nav').scrollWidth
   } catch {
     main.innerHTML = 'The edition could not load. <a href="./">Retry</a> or open Saved.'
   }

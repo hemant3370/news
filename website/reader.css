@@ -78,3 +78,14 @@ main{margin-top:20px}
 #story h1{font-size:27px}
 footer{justify-content:start;gap:16px}
 }
+.comics{max-width:850px;margin:auto}
+.comics h1{text-align:center;font:48px Print;margin-bottom:12px}
+.series{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;font:bold 15px Arial}
+.series button{padding:8px 0;border-bottom:2px solid transparent}
+.series [aria-pressed=true]{border-color:currentColor}
+.comics article{border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
+.comics h2{margin-bottom:20px}
+.comics p{font-style:italic;text-align:center;font-size:17px}
+img.strip{object-fit:contain;background:white}
+.comics img.strip,#story img.strip{aspect-ratio:auto;width:auto;max-width:100%;height:auto;margin:18px auto}
+nav{justify-content:safe center;gap:clamp(22px,2.8vw,52px)}
