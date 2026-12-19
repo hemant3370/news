@@ -3,6 +3,7 @@
 GitHub Pages source: `gh-pages`, root directory. Buildless HTML and CSS; `.nojekyll` bypasses Jekyll.
 
 - Home: https://hemant3370.github.io/NEWS/
+- Download: https://hemant3370.github.io/NEWS/download/ (sends iPhone/iPad to the App Store, Android to Google Play, everything else to the home page download section)
 - Contact: https://hemant3370.github.io/NEWS/contact/
 - Privacy: https://hemant3370.github.io/NEWS/privacy-policy/
 

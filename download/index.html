@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download — Simply Syndicated</title>
+<meta name="description" content="Download Simply Syndicated for iPhone, iPad, and Android.">
+<script>
+// iPadOS Safari reports itself as a Mac; only the touch screen gives it away.
+var ua = navigator.userAgent;
+location.replace(
+  /android/i.test(ua) ? "https://play.google.com/store/apps/details?id=com.hemant.myfeed" :
+  /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "https://apps.apple.com/app/id6841572621" :
+  "../#download"
+);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../#download"></noscript>
+<meta name="theme-color" content="#f4efe6">
+<link rel="canonical" href="https://hemant3370.github.io/NEWS/download/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/simply-syndicated-favicon-32.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="wrap policy" id="main">
+<p class="eyebrow">Simply Syndicated</p>
+<h1>Download</h1>
+<p>Taking you to the right store. If nothing happens, choose one:</p>
+<p><a href="https://apps.apple.com/app/id6841572621">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.hemant.myfeed">Google Play</a></p>
+</main>
+</body>
+</html>
