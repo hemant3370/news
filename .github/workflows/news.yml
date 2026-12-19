@@ -1,0 +1,33 @@
+name: Publish news
+on:
+  push:
+    branches: [master]
+    paths: ['website/**', 'scripts/edition.py', '.github/workflows/news.yml']
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/edition.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - id: publish
+        uses: actions/deploy-pages@v4

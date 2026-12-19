@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simply Syndicated — News</title>
+<meta name="description" content="Read the day's BBC headlines and summaries, explore nine sections and save stories for later.">
+<link rel="icon" href="assets/simply-syndicated-favicon-32.png">
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<header>
+<div class="mast">
+<div class="date"><strong id="today"></strong><span id="updated"></span></div>
+<a class="brand" href="./">Simply Syndicated</a>
+<div class="tools">
+<button id="search" aria-label="Search stories"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button id="saved" aria-label="Saved stories"><svg><use href="#bookmark"/></svg><span>Saved</span></button>
+<button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button>
+</div>
+</div>
+<nav aria-label="Sections"></nav>
+<div id="find" hidden><input type="search" placeholder="Search all stories…" aria-label="Search all stories"><button aria-label="Close search"><svg><use href="#close"/></svg></button></div>
+</header>
+<main>Loading the edition…</main>
+<footer><a href="./">Simply Syndicated</a><a href="contact/">Support</a><a href="privacy-policy/">Privacy</a><a href="download/">Get the app</a></footer>
+<dialog aria-labelledby="headline"><button aria-label="Close story" id="dismiss"><svg><use href="#close"/></svg></button><div id="story"></div></dialog>
+</body>
+</html>

@@ -47,3 +47,14 @@ Verified locally on 29 November 2026: debug and optimized unsigned release APK b
 Unit tests cover RSS / Atom parsing, invalid links, duplicate removal, declaration rejection, and search. Instrumented Compose tests cover page boundaries, swipe navigation, saving the visible article, and reduced-motion navigation. Use an emulator to verify gesture rendering and screen-reader behavior before release.
 
 Version references: [Android Gradle plugin](https://developer.android.com/reference/tools/gradle-api), [Compose setup](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler), [Kotlin releases](https://kotlinlang.org/docs/releases.html).
+
+## Web reader
+
+[Read the news](https://hemant3370.github.io/news/). GitHub Actions builds the static site from `website/` on relevant pushes, manual runs and twice an hour. Each build generates an untracked edition from BBC RSS. The browser stores bookmarks and appearance locally. Full articles open on the publisher’s site.
+
+Preview from the repository root with Python 3.10 or newer.
+
+```sh
+python3 scripts/edition.py
+python3 -m http.server 8247 --bind 127.0.0.1 --directory website
+```
